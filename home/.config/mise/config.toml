@@ -1,0 +1,24 @@
+
+
+[tools]
+# Установленные на исходном Mac ветки Node.js; первая активна по умолчанию.
+node = ["24", "26"]
+bun = "latest"
+uv = "latest"
+pnpm = "latest"
+
+# cli
+acli = "latest"
+ansible = "latest"
+btop = "latest"
+cmake = "latest"
+duckdb = "latest"
+ffmpeg = "latest"
+glab = "latest"
+jq = "latest"
+kubelogin = "latest"
+kubeseal = "latest"
+lazygit = "latest"
+mkcert = "latest"
+opencode = "latest"
+tmux = "latest"
