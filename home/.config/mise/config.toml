@@ -2,7 +2,7 @@
 
 [tools]
 # Установленные на исходном Mac ветки Node.js; первая активна по умолчанию.
-node = ["24", "26"]
+node = ["26"]
 bun = "latest"
 uv = "latest"
 pnpm = "latest"
