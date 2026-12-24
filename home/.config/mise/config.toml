@@ -1,16 +1,28 @@
+[bootstrap.packages]
+"brew:btop" = { os = "macos" }
+"apt:antigravity-app" = { os = "linux" }
 
+[bootstrap.apt.sources.antigravity-app]
+uris = "https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev/"
+suites = "antigravity-app-debian"
+components = "main"
+key = "https://us-central1-apt.pkg.dev/doc/repo-signing-key.gpg"
+fingerprint = "35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
 
 [tools]
-# Установленные на исходном Mac ветки Node.js; первая активна по умолчанию.
-node = ["26"]
+node = "26"
 bun = "latest"
 uv = "latest"
 pnpm = "latest"
+"pypi:basic-memory" = { version = "1.1.0", python = "3.12" }
 
 # cli
 acli = "latest"
 ansible = "latest"
-btop = "latest"
+btop = { version = "latest", os = ["linux"] }
 cmake = "latest"
 duckdb = "latest"
 ffmpeg = "latest"
@@ -22,3 +34,8 @@ lazygit = "latest"
 mkcert = "latest"
 opencode = "latest"
 tmux = "latest"
+
+# CLI для Linux
+codex = { version = "latest", os = ["linux"] }
+agy = { version = "latest", os = ["linux"] }
+"npm:t3" = { version = "latest", os = ["linux"] }
