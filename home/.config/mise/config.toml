@@ -4,12 +4,28 @@
 "apt:google-chrome-stable" = { os = "linux" }
 "apt:brave-browser" = { os = "linux" }
 
+# Пакет antigravity-app сам устанавливает .list и ключ. Убираем старый
+# дубликат mise с другим Signed-By и при первой установке создаём файлы пакета.
 [bootstrap.apt.sources.antigravity-app]
-uris = "https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev/"
-suites = "antigravity-app-debian"
-components = "main"
-key = "https://us-central1-apt.pkg.dev/doc/repo-signing-key.gpg"
-fingerprint = "35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3"
+state = "absent"
+
+[bootstrap.hooks.pre-packages]
+run = '''
+command -v apt-get >/dev/null || exit 0
+key=/etc/apt/keyrings/antigravity-repo-key.gpg
+list=/etc/apt/sources.list.d/antigravity-app.list
+if [ ! -e "$key" ]; then
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  curl -fsSL https://us-central1-apt.pkg.dev/doc/repo-signing-key.gpg -o "$tmp/key.asc"
+  gpg --batch --dearmor -o "$tmp/key.gpg" "$tmp/key.asc"
+  echo "a22e1a7885381e4005b61884a5205892c39d15f5c262555e38b4fe5402ca8895  $tmp/key.gpg" | sha256sum -c -
+  sudo install -Dm644 "$tmp/key.gpg" "$key"
+fi
+if [ ! -e "$list" ]; then
+  echo "deb [signed-by=$key] https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev/ antigravity-app-debian main" | sudo tee "$list" >/dev/null
+fi
+'''
 
 [bootstrap.apt.sources.google-chrome]
 uris = "https://dl.google.com/linux/chrome/deb/"
