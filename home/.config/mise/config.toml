@@ -1,6 +1,8 @@
 [bootstrap.packages]
 "brew:btop" = { os = "macos" }
 "apt:antigravity-app" = { os = "linux" }
+"apt:google-chrome-stable" = { os = "linux" }
+"apt:brave-browser" = { os = "linux" }
 
 [bootstrap.apt.sources.antigravity-app]
 uris = "https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev/"
@@ -8,6 +10,26 @@ suites = "antigravity-app-debian"
 components = "main"
 key = "https://us-central1-apt.pkg.dev/doc/repo-signing-key.gpg"
 fingerprint = "35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3"
+
+[bootstrap.apt.sources.google-chrome]
+uris = "https://dl.google.com/linux/chrome/deb/"
+suites = "stable"
+components = "main"
+architectures = "amd64 arm64"
+key = "https://dl.google.com/linux/linux_signing_key.pub"
+fingerprint = "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796"
+
+[bootstrap.apt.sources.brave-browser]
+uris = "https://brave-browser-apt-release.s3.brave.com"
+suites = "stable"
+components = "main"
+architectures = "amd64 arm64"
+key = "https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg"
+fingerprint = [
+  "DBF1A116C220B8C7164F98230686B78420038257",
+  "47D32A74E9A9E013A4B4926C68D513D36A73CD96",
+  "B2A3DCA350E67256740DF904DE4EC67BE4B0DCA0",
+]
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
