@@ -1,3 +1,11 @@
+[bootstrap.packages]
+"apt:zsh" = { os = "linux" }
+"apt:ghostty" = { os = "linux" }
+"brew-cask:ghostty" = { os = "macos" }
+
+[bootstrap.user]
+login_shell = "zsh"
+
 [bootstrap.mise_shell_activate]
 zsh = true
 

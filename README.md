@@ -2,6 +2,26 @@
 
 Настройки mise и Zsh для macOS и Linux.
 
+## Zsh, Oh My Zsh и Ghostty
+
+Для настройки нужны `mise`, `make` и `git`. Выполни команду из корня репозитория от своего пользователя.
+
+```sh
+make terminal
+```
+
+На Ubuntu 26.04 mise установит Zsh и Ghostty из APT, подключит Oh My Zsh с темой Spaceship и плагинами `git` и `zsh-autosuggestions`, затем назначит Zsh оболочкой входа. Для установки пакетов и смены оболочки может понадобиться пароль. Команда не запускает установку браузеров и остальных программ из `make setup`.
+
+**Выйди из сеанса и войди снова**, чтобы обновилась переменная `$SHELL`. Нажми Ctrl+Alt+T. В Ubuntu за выбор Ghostty отвечает `~/.config/xdg-terminals.list`. В новом окне проверь настройки.
+
+```sh
+echo "$SHELL"                   # /usr/bin/zsh или /bin/zsh
+whence -w omz                   # omz: function
+xdg-terminal-exec --print-id    # com.mitchellh.ghostty.desktop
+```
+
+На macOS используется системный Zsh, а Ghostty устанавливается через Homebrew. Настройка терминала по умолчанию через XDG относится только к Linux.
+
 ## Доступ к GitHub по SSH на новой машине
 
 Для каждой машины создай отдельную пару ключей. В [инструкции GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) для нового ключа используется ECDSA P-384.
