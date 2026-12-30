@@ -27,6 +27,32 @@ if [ ! -e "$list" ]; then
 fi
 '''
 
+# T3 Code Desktop поставляется как .deb и при первом запуске настраивает t3.
+# Дальнейшие обновления устанавливает само приложение.
+[bootstrap.hooks.post-packages]
+run = '''
+command -v apt-get >/dev/null || exit 0
+if [ "$(dpkg-query -W -f='${Status}' t3code 2>/dev/null)" = "install ok installed" ]; then
+  exit 0
+fi
+
+version=0.1.18
+arch=$(dpkg --print-architecture)
+case "$arch" in
+  amd64) sha256=177b6ca73a4383200121d9f120a6d1120274c203c673d6f61b0d7e38d6a2c0c5 ;;
+  arm64) sha256=7aae330df9c76f5cd32a2cbc1acc56a996d16cf713ca82d5419f085116fc2b1a ;;
+  *) echo "T3 Code недоступен для $arch, пропускаем" >&2; exit 0 ;;
+esac
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+deb="T3-Code-$version-$arch.deb"
+curl -fsSL --retry 3 "https://github.com/pingdotgg/t3code/releases/download/v$version/$deb" -o "$tmp/$deb"
+echo "$sha256  $tmp/$deb" | sha256sum -c -
+chmod 711 "$tmp"
+sudo apt-get install -y "$tmp/$deb"
+'''
+
 [bootstrap.apt.sources.google-chrome]
 uris = "https://dl.google.com/linux/chrome/deb/"
 suites = "stable"
@@ -76,4 +102,3 @@ tmux = "latest"
 # CLI для Linux
 codex = { version = "latest", os = ["linux"] }
 agy = { version = "latest", os = ["linux"] }
-"npm:t3" = { version = "latest", os = ["linux"] }
